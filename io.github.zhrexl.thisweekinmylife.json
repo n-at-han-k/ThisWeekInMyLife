@@ -3,6 +3,7 @@
     "runtime" : "org.gnome.Platform",
     "runtime-version" : "47",
     "sdk" : "org.gnome.Sdk",
+    "sdk-extensions" : ["org.freedesktop.Sdk.Extension.ruby33"],
     "command" : "thisweekinmylife",
     "finish-args" : [
         "--share=network",
@@ -19,21 +20,40 @@
         "/share/doc",
         "/share/gtk-doc",
         "/share/man",
-        "/share/pkgconfig",
-        "*.la",
-        "*.a"
+        "/share/pkgconfig"
     ],
+    "build-options" : {
+        "append-path" : "/usr/lib/sdk/ruby33/bin",
+        "env" : {
+            "GEM_HOME" : "/app/lib/ruby/gems"
+        }
+    },
     "modules" : [
         {
+            "name" : "ruby-gtk4",
+            "buildsystem" : "simple",
+            "build-commands" : [
+                "gem install --no-document --install-dir /app/lib/ruby/gems gtk4 adwaita json"
+            ]
+        },
+        {
             "name" : "thisweekinmylife",
-            "builddir" : true,
-            "buildsystem" : "meson",
+            "buildsystem" : "simple",
             "sources" : [
                 {
                     "type" : "git",
                     "url" : "https://github.com/zhrexl/ThisWeekInMyLife.git",
                     "branch": "main"
                 }
+            ],
+            "build-commands" : [
+                "mkdir -p /app/bin /app/lib/kanban /app/share/thisweekinmylife",
+                "cp -r lib/* /app/lib/",
+                "cp -r resources /app/share/thisweekinmylife/",
+                "install -Dm755 bin/thisweekinmylife /app/bin/thisweekinmylife",
+                "install -Dm644 data/io.github.zhrexl.thisweekinmylife.desktop.in /app/share/applications/io.github.zhrexl.thisweekinmylife.desktop",
+                "install -Dm644 data/io.github.zhrexl.thisweekinmylife.appdata.xml.in /app/share/metainfo/io.github.zhrexl.thisweekinmylife.appdata.xml",
+                "install -Dm644 data/icons/hicolor/scalable/apps/io.github.zhrexl.thisweekinmylife.svg /app/share/icons/hicolor/scalable/apps/io.github.zhrexl.thisweekinmylife.svg"
             ]
         }
     ]

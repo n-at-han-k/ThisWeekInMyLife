@@ -1,33 +1,66 @@
-# Schedule
+# This Week In My Life - Ruby Edition
 
- ![app-banner](https://user-images.githubusercontent.com/91388039/233837273-3a942cea-cdc4-48df-b595-cd2c6584d003.png)
- 
-Also known as *ThisWeekInMyLife* in Flathub, a kanban-styled planner that aims to help you organize your week! The user can insert cards with tasks and notes. Drag and drop cards between different columns that can be added, switch orders and hide or expand contents of cards. You can even edit column names so they're not just about weekdays!  
+A Kanban-style task planner application built with Ruby and GTK4/Adwaita.
 
-This project is currently under heavy and early development, so any contribution is highly welcome.
+## Requirements
 
-## Install
+- Ruby 3.0+
+- GTK4 development libraries
+- Libadwaita development libraries
+- Bundler
 
-1. git clone this repository
-2. unzip & cd into folder
-3. run ```meson build```
-4. ```cd build```
-5. ```ninja install```
+### Installing Dependencies
 
-## Build requirements
+#### Debian/Ubuntu
+```bash
+sudo apt install ruby ruby-dev libgtk-4-dev libadwaita-1-dev build-essential
+```
 
-This project requires or depends on:
+#### Fedora
+```bash
+sudo dnf install ruby ruby-devel gtk4-devel libadwaita-devel
+```
 
-- CMake
-- Meson and Ninja
-- GNU gettext (available as a package! `gettext`)
-- GTK4 (`libgtk-4-dev`)
-- json-glib (`libjson-glib-dev`)
-- libadwaita-1 (`libadwaita-1-dev`)
-- appstream-util (optional)
+#### Arch Linux
+```bash
+sudo pacman -S ruby gtk4 libadwaita
+```
 
-When building, you might also want to specify custom install directory for Meson with `-Dprefix=`.
+## Installation
 
-## How to contribute
+1. Clone the repository
+2. Install Ruby dependencies:
 
-Fork the repository, make changes to the repository, then submit pull request and we'll gladly review :)
+```bash
+bundle install
+```
+
+## Running
+
+```bash
+./bin/thisweekinmylife
+```
+
+Or with bundle:
+
+```bash
+bundle exec ./bin/thisweekinmylife
+```
+
+## Features
+
+- Kanban-style board with customizable columns
+- Drag and drop cards between columns
+- Task checklists within cards
+- Auto-save and load from `~/.thisweekinmylife`
+- Modern GNOME/Adwaita styling
+- Keyboard shortcuts:
+  - `Ctrl+S` - Save
+  - `Ctrl+N` - New column
+  - `Ctrl+Q` - Quit
+
+## License
+
+GPL-3.0-or-later
+
+Copyright 2023-2025 zhrexl
